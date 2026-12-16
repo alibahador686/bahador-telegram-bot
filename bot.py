@@ -41,7 +41,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 # توکن ربات خوانده شده از متغیرهای محیطی رندر
-TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "8584661357:AAGGOOZMYGHbrIJt6RezOOy9Q1lgf1jEGGU")
+TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "8584661357:AAEevtnPTCxDZr3pmP1ZYApHdrh0WIXZR4E")
 ADMIN_CHAT_ID = int(os.environ.get("ADMIN_CHAT_ID", "198728977"))
 
 # نگاشت کامل و دقیق شناسه‌های تلگرامی عکس‌ها
