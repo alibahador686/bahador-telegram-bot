@@ -147,7 +147,7 @@ user = update.effective_user
                 text=welcome_text,
                 reply_markup=get_main_menu(),
                 parse_mode="Markdown",
-            ) 
+            )
             await update.message.reply_text(
                 text=welcome_text,
                 reply_markup=get_main_menu(),
