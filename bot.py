@@ -99,7 +99,7 @@ def get_main_menu():
     return InlineKeyboardMarkup(keyboard)
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-user = update.effective_user
+    user = update.effective_user
     stats_data["total_visits"] += 1
     stats_data["unique_users"].add(user.id)
 
