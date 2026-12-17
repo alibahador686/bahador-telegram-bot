@@ -660,8 +660,7 @@ def main():
     application.add_handler(order_conv_handler)
     application.add_handler(contact_conv_handler)
     application.add_handler(CallbackQueryHandler(button_handler))
-    
-class ReusableHTTPServer(HTTPServer):
+    class ReusableHTTPServer(HTTPServer):
         allow_reuse_address = True
 
     class HealthHandler(BaseHTTPRequestHandler):
