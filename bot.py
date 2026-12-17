@@ -661,8 +661,9 @@ def main():
     application.add_handler(contact_conv_handler)
     application.add_handler(CallbackQueryHandler(button_handler))
     
-    # فیلتر امنیتی قدرتمند برای مسدودسازی خودکار هرگونه سند، فایل، صدا یا ویدیو از طرف کاربران عادی
-    application.add_handler(MessageHandler(filters.Document.ALL | filters.AUDIO | filters.VIDEO | filters.VOICE, block_unauthorized_files))
+   
+    class ReusableHTTPServer(HTTPServer):
+        allow_reuse_address = True
 
     class HealthHandler(BaseHTTPRequestHandler):
         def do_GET(self):
@@ -675,16 +676,16 @@ def main():
             pass
 
     port = int(os.environ.get("PORT", 10000))
-    server = HTTPServer(("0.0.0.0", port), HealthHandler)
-    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        server = ReusableHTTPServer(("0.0.0.0", port), HealthHandler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+    except OSError as e:
+        logger.warning(f"Health server skipped because port {port} is busy: {e}")
+    
 
     logger.info("Bahador Film Bot is starting and polling for updates...")
     application.run_polling(drop_pending_updates=True)
 
 if __name__ == "__main__":
     main()
-    logger.info("Bahador Film Bot is starting and polling for updates...")
-    application.run_polling(drop_pending_updates=True)
 
-if __name__ == "__main__":
-    main()
