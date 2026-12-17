@@ -655,7 +655,34 @@ def main():
     
     # فیلتر امنیتی قدرتمند برای مسدودسازی خودکار هرگونه سند، فایل، صدا یا ویدیو از طرف کاربران عادی
     application.add_handler(MessageHandler(filters.Document.ALL | filters.AUDIO | filters.VIDEO | filters.VOICE, block_unauthorized_files))
+    application.add_handler(CommandHandler("start", start))
+    application.add_handler(CommandHandler("stats", stats_command))
+    application.add_handler(order_conv_handler)
+    application.add_handler(contact_conv_handler)
+    application.add_handler(CallbackQueryHandler(button_handler))
+    
+    # فیلتر امنیتی قدرتمند برای مسدودسازی خودکار هرگونه سند، فایل، صدا یا ویدیو از طرف کاربران عادی
+    application.add_handler(MessageHandler(filters.Document.ALL | filters.AUDIO | filters.VIDEO | filters.VOICE, block_unauthorized_files))
 
+    class HealthHandler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(200)
+            self.send_header("Content-type", "text/plain; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(b"OK")
+
+        def log_message(self, format, *args):
+            pass
+
+    port = int(os.environ.get("PORT", 10000))
+    server = HTTPServer(("0.0.0.0", port), HealthHandler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+
+    logger.info("Bahador Film Bot is starting and polling for updates...")
+    application.run_polling(drop_pending_updates=True)
+
+if __name__ == "__main__":
+    main()
     logger.info("Bahador Film Bot is starting and polling for updates...")
     application.run_polling(drop_pending_updates=True)
 
