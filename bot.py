@@ -661,11 +661,15 @@ def main():
     application.add_handler(contact_conv_handler)
     application.add_handler(CallbackQueryHandler(button_handler))
     
-   
-    class ReusableHTTPServer(HTTPServer):
+class ReusableHTTPServer(HTTPServer):
         allow_reuse_address = True
 
     class HealthHandler(BaseHTTPRequestHandler):
+        def do_HEAD(self):
+            self.send_response(200)
+            self.send_header("Content-type", "text/plain; charset=utf-8")
+            self.end_headers()
+
         def do_GET(self):
             self.send_response(200)
             self.send_header("Content-type", "text/plain; charset=utf-8")
@@ -681,7 +685,6 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
     except OSError as e:
         logger.warning(f"Health server skipped because port {port} is busy: {e}")
-    
 
     logger.info("Bahador Film Bot is starting and polling for updates...")
     application.run_polling(drop_pending_updates=True)
